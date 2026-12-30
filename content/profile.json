@@ -1,0 +1,34 @@
+{
+  "siteName": "芷夏的小站",
+  "siteUrl": "https://hizhixia.site",
+  "siteDescription": "Clara Lau 的个人小站，记录编程、生活与温柔的日常碎片。",
+  "author": {
+    "name": "Clara Lau",
+    "nickname": "芷夏",
+    "avatar": "./assets/identity/avatar.jpg",
+    "bio": [
+      "开发者 | 作者 | 吃货 "
+    ]
+  },
+  "socials": [
+    { "label": "GitHub", "href": "https://github.com/zxzxovo", "icon": "github" },
+    { "label": "X", "href": "https://x.com/zxzxovo", "icon": "twitter" },
+    { "label": "Email", "href": "mailto:zhixiaovo@gmail.com", "icon": "mail" },
+    { "label": "Telegram", "href": "https://t.me/zhixiaovo", "icon": "send" }
+  ],
+  "footer": {
+    "copyrightYears": "2024–2026",
+    "owner": "芷夏的小站",
+    "githubUrl": "https://github.com/zxzxovo"
+  },
+  "comments": {
+    "server": "https://at.hizhixia.site",
+    "site": "芷夏的小站"
+  },
+  "categories": {
+    "tech": { "name": "技术", "description": "编程、工具与学习笔记" },
+    "life": { "name": "生活", "description": "日常、食物与生活片段" },
+    "notes": { "name": "随笔", "description": "关于自我、经验与思考" },
+    "writing": { "name": "文字", "description": "诗、散文与虚构" }
+  }
+}

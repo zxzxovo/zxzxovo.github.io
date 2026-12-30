@@ -1,89 +1,73 @@
-# 芷夏的博客
+# 芷夏的小站（3.0）
 
-一个使用 Astro、Solid.js 与 Tailwind CSS 构建的静态个人博客。
+基于 `Bun + Vite + React + TypeScript + Tailwind CSS v4` 构建的静态预渲染个人网站。
 
-## 开发
-
-需要 Bun 1.3+ 与 Node.js 22.12+。
-
-```bash
-bun install --frozen-lockfile
-bun run dev
-```
-
-常用检查：
-
-```bash
-bun run post:check
-bun run check
-bun run test
-bun run build
-bun run site:check
-bun run preview
-```
-
-## 创建文章
-
-```bash
-bun run post:new "文章标题"
-bun run post:new "文章标题" --slug custom-slug
-bun run post:new "文章标题" --categories tech,notes
-bun run post:drafts
-```
-
-新文章默认是草稿。填写摘要、分类和正文后，将 `draft` 明确改为 `false` 才会发布。
-
-文章位于 `src/content/posts/`，封面位于 `src/assets/images/posts/`。Frontmatter 使用相对路径引用封面，Astro 会在构建时生成 WebP 与响应式尺寸。永久地址由 Frontmatter 中的 `slug` 决定；已发布文章不得随意修改它。
-
-分类 key：
-
-- `tech`：技术
-- `life`：生活
-- `notes`：随笔
-- `writing`：文字
-
-## 添加项目
-
-工具页的项目来自 `src/content/projects/` 中的 Markdown。每个文件使用以下格式：
-
-```yaml
----
-title: 项目名称
-description: 一句话简介
-status: 进行中
-order: 1
-tags:
-  - 示例
-icon: mdi:folder-outline
-links:
-  - label: 查看项目
-    href: https://example.com
-draft: false
 ---
 
-这里可以继续使用 Markdown 编写项目介绍。
+## 本地运行与构建
+
+```bash
+bun install            # 安装依赖
+bun run dev            # 启动本地开发服务器
+bun run typecheck      # TypeScript 类型检查
+bun test               # 运行内容与点云校验测试
+bun run build          # 客户端构建 + 预渲染静态 HTML / RSS / Sitemap
+bun run preview        # 本地预览构建产物
 ```
 
-`status`、`icon`、`cover` 和 `links` 可以省略；没有链接时页面会显示“暂无公开入口”。草稿项目不会出现在工具页和全站搜索中。
+---
 
-## 添加友链
+## 内容维护指南
 
-友链统一维护在 `src/data/friends.toml`。复制文件内的示例并添加一个 `[[friends]]` 区块：
+所有内容与资源均集中在顶层 `content/` 目录，与网站源码完全解耦：
+
+### 1. 添加文章
+
+使用脚手架一键创建文章草稿（自动填入当前时间戳与 Frontmatter）：
+
+```bash
+bun run new_post "文章标题"
+bun run new_post "文章标题" --slug custom-slug --categories tech,notes --tags Rust,随笔
+```
+
+- 文件生成在 `content/posts/`，默认 `draft: true`（不会公开显示）。
+- 封面图片放入 `content/assets/posts/`，在 Frontmatter 中取消注释 `cover: ../assets/posts/图片名.jpg` 即可；支持 Shiki 代码高亮与 KaTeX 数学公式。
+- 完成后将 `draft` 改为 `false` 即可发布。
+- 常用分类 key：`tech`（技术）、`life`（生活）、`notes`（随笔）、`writing`（文字）；也可直接写自定义分类名。
+
+### 2. 添加项目
+
+使用脚手架一键创建项目卡片：
+
+```bash
+bun run new_project "项目名称"
+bun run new_project "项目名称" --slug my-app --status 进行中 --tags Rust,React
+```
+
+- 文件生成在 `content/projects/`，默认 `draft: true`。
+- 按需修改 `description`、`status`、`order`（数字越小越靠前）、`tags` 与 `links` 后，将 `draft` 改为 `false` 即可展示在 `/projects` 页面。
+
+### 3. 添加友链
+
+编辑 `content/friends.toml`，追加一个 `[[friends]]` 区块即可（也可由访客在 `/friends` 页面点击按钮直接提 PR）：
 
 ```toml
 [[friends]]
 title = "站点名称"
-content = "一句简短、准确的站点介绍"
+description = "一句简短、准确的站点介绍"
 url = "https://example.com/"
-avatar = "https://example.com/avatar.png" # 可选
+avatar = "https://example.com/avatar.png" # 可选，省略时自动显示首字头像
 ```
 
-`title`、`content`、`url` 必填，`avatar` 可选；站点链接接受完整的 HTTP(S) 地址，头像只接受 HTTPS 地址。构建会拒绝未知字段、重复标题和重复站点地址。访客也可以从友链页面直接编辑这份文件并发起 Pull Request。
+### 4. 修改主页、个人资料与简历
 
-## 评论
+- **主页右侧介绍**：直接编辑 `content/home.md`（标准 Markdown）。
+- **个人简介、社交链接、站点名、评论服务与页脚**：编辑 `content/profile.json`（评论使用自托管 Artalk，默认指向 `https://at.hizhixia.site`，可通过 `VITE_ARTALK_SERVER` / `VITE_ARTALK_SITE` 覆盖）。
+- **简历页（`/resume`）**：编辑 `content/resume.md`，页面内置打印样式可直接导出 PDF。
+- **更换头像、图标与首页 Banner 轮廓**：替换 `content/assets/identity/avatar.jpg` 后，执行 `bun run banner:contour` 重新生成首页互动 Banner 点云，执行 `bun run icons:generate` 同步更新 Favicon 与 PWA 图标。
 
-文章评论使用 Giscus，并在读者滚动到文章底部附近时加载。默认公开配置位于 `src/config/comments.ts`；也可以同时提供 `PUBLIC_GISCUS_REPO`、`PUBLIC_GISCUS_REPO_ID`、`PUBLIC_GISCUS_CATEGORY` 与 `PUBLIC_GISCUS_CATEGORY_ID` 进行完整覆盖。
+---
 
-## 构建与部署
+## 部署
 
-`bun run build` 会先检查全部文章、生成静态站点，再由 Pagefind 为 `dist/` 建立分块搜索索引。推送到 `main` 后，GitHub Actions 会构建并发布到 GitHub Pages。
+推送代码至 `main` 分支后，GitHub Actions（`.github/workflows/deploy.yml`）会自动完成类型检查、测试、静态预渲染构建，并发布到 GitHub Pages（`public/CNAME` 绑定自定义域名）。

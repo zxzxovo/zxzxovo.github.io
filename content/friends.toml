@@ -1,0 +1,8 @@
+# 友链列表
+# 每个站点添加一个 [[friends]] 区块即可：
+#
+# [[friends]]
+# title = "站点名称"
+# description = "一句简短、准确的站点介绍"
+# url = "https://example.com/"
+# avatar = "https://example.com/avatar.png" # 可选

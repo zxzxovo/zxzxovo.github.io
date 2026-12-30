@@ -1,0 +1,67 @@
+:root,
+[data-theme="light"] {
+  /* Core warm soft-white surfaces */
+  --bg: #faf8f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f3eee7;
+  --bg-header-scrolled: rgba(250, 248, 245, 0.94);
+
+  /* Warm readable ink */
+  --fg: #2d2622;
+  --fg-secondary: #625851;
+  --fg-muted: #93887f;
+
+  /* Delicate warm hairlines */
+  --border: #ebe4da;
+  --border-strong: #ddd3c5;
+
+  /* Gentle tangerine orange accent */
+  --accent: #ee8234;
+  --accent-hover: #dd6f20;
+  --accent-soft: #fff2e6;
+  --accent-soft-strong: #fde4cc;
+  --accent-ring: rgba(238, 130, 52, 0.24);
+  --blush: #e77d69;
+
+  /* Shadows & radii */
+  --shadow-card: 0 1px 2px rgba(45, 38, 34, 0.03), 0 10px 26px -14px rgba(45, 38, 34, 0.07);
+  --shadow-card-hover: 0 4px 12px rgba(238, 130, 52, 0.08), 0 16px 32px -16px rgba(45, 38, 34, 0.11);
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+
+  /* Typography */
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "LXGW WenKai", "Noto Sans SC", serif;
+  --font-logo: "ZCOOL QingKe HuangYou", "LXGW WenKai", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-banner: "Cormorant Garamond", "JetBrains Mono", Georgia, serif;
+
+  /* Motion timings */
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm espresso-charcoal dark mode crafted to echo the gentle tangerine light theme */
+[data-theme="dark"] {
+  --bg: #151210;
+  --bg-elevated: #1e1a17;
+  --bg-subtle: #28221d;
+  --bg-header-scrolled: rgba(21, 18, 16, 0.9);
+
+  --fg: #f2ebe3;
+  --fg-secondary: #bfb4a8;
+  --fg-muted: #8c8075;
+
+  --border: #2f2823;
+  --border-strong: #433931;
+
+  --accent: #f4944e;
+  --accent-hover: #f9ac72;
+  --accent-soft: rgba(244, 148, 78, 0.14);
+  --accent-soft-strong: rgba(244, 148, 78, 0.24);
+  --accent-ring: rgba(244, 148, 78, 0.3);
+  --blush: #f08f7c;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 12px 28px -14px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(244, 148, 78, 0.14);
+}
